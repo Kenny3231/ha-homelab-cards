@@ -27,7 +27,7 @@ Manual install: copy `custom_components/homelab_cards` to `/config/custom_compon
 | | |
 |---|---|
 | [UniFi Network](https://www.home-assistant.io/integrations/unifi/) | built-in |
-| [Proxmox VE](https://github.com/dougiteixeira/proxmoxve) | HACS custom integration |
+| [Proxmox VE Custom](https://github.com/dougiteixeira/proxmoxve) | HACS custom integration |
 | [Synology DSM](https://www.home-assistant.io/integrations/synology_dsm/) | built-in |
 | [Transmission](https://www.home-assistant.io/integrations/transmission/) | built-in |
 | [Technitium DNS](https://github.com/Amateur-God/home-assistant-technitiumdns) | HACS custom integration |
@@ -56,10 +56,10 @@ Manual install: copy `custom_components/homelab_cards` to `/config/custom_compon
 
 | Card | Requires | |
 |---|---|---|
-| `custom:proxmox-node-card` | [Proxmox VE](https://github.com/dougiteixeira/proxmoxve) | PVE node: CPU, memory, disk, swap and actions (start/stop all, reboot, shutdown). |
-| `custom:proxmox-guests-card` | [Proxmox VE](https://github.com/dougiteixeira/proxmoxve) | VMs (QEMU) and containers (LXC) with contextual start / shutdown / force stop / reboot buttons. |
-| `custom:proxmox-storage-card` | [Proxmox VE](https://github.com/dougiteixeira/proxmoxve) | Proxmox storage volumes: usage and status. |
-| `custom:proxmox-disks-card` | [Proxmox VE](https://github.com/dougiteixeira/proxmoxve) | Physical disks: S.M.A.R.T. health, temperature and SSD wear. ⚠️ SSD wearout is ambiguous depending on firmware: set wearout_mode per disk (used = wear, remaining = life left). |
+| `custom:proxmox-node-card` | [Proxmox VE Custom](https://github.com/dougiteixeira/proxmoxve) | PVE node: CPU, memory, disk, swap and actions (start/stop all, reboot, shutdown). |
+| `custom:proxmox-guests-card` | [Proxmox VE Custom](https://github.com/dougiteixeira/proxmoxve) | VMs (QEMU) and containers (LXC) with contextual start / shutdown / force stop / reboot buttons. |
+| `custom:proxmox-storage-card` | [Proxmox VE Custom](https://github.com/dougiteixeira/proxmoxve) | Proxmox storage volumes: usage and status. |
+| `custom:proxmox-disks-card` | [Proxmox VE Custom](https://github.com/dougiteixeira/proxmoxve) | Physical disks: S.M.A.R.T. health, temperature and SSD wear. ⚠️ SSD wearout is ambiguous depending on firmware: set wearout_mode per disk (used = wear, remaining = life left). |
 
 ### Storage
 

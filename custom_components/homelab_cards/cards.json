@@ -32,7 +32,7 @@
    "kind": "core"
   },
   "proxmoxve": {
-   "name": "Proxmox VE",
+   "name": "Proxmox VE Custom",
    "url": "https://github.com/dougiteixeira/proxmoxve",
    "kind": "hacs"
   },

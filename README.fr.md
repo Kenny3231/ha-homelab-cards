@@ -27,7 +27,7 @@ Installation manuelle : copiez `custom_components/homelab_cards` dans `/config/c
 | | |
 |---|---|
 | [UniFi Network](https://www.home-assistant.io/integrations/unifi/) | native |
-| [Proxmox VE](https://github.com/dougiteixeira/proxmoxve) | intégration personnalisée HACS |
+| [Proxmox VE Custom](https://github.com/dougiteixeira/proxmoxve) | intégration personnalisée HACS |
 | [Synology DSM](https://www.home-assistant.io/integrations/synology_dsm/) | native |
 | [Transmission](https://www.home-assistant.io/integrations/transmission/) | native |
 | [Technitium DNS](https://github.com/Amateur-God/home-assistant-technitiumdns) | intégration personnalisée HACS |
@@ -56,10 +56,10 @@ Les intégrations « HACS » sont à installer au préalable ; les « natives »
 
 | Card | Nécessite | |
 |---|---|---|
-| `custom:proxmox-node-card` | [Proxmox VE](https://github.com/dougiteixeira/proxmoxve) | Nœud PVE : CPU, mémoire, disque, swap et actions (tout démarrer/arrêter, redémarrer, éteindre). |
-| `custom:proxmox-guests-card` | [Proxmox VE](https://github.com/dougiteixeira/proxmoxve) | VM (QEMU) et conteneurs (LXC) avec boutons contextuels démarrer / éteindre / forcer / redémarrer. |
-| `custom:proxmox-storage-card` | [Proxmox VE](https://github.com/dougiteixeira/proxmoxve) | Volumes de stockage Proxmox : occupation et état. |
-| `custom:proxmox-disks-card` | [Proxmox VE](https://github.com/dougiteixeira/proxmoxve) | Disques physiques : santé S.M.A.R.T., température et usure SSD. ⚠️ L'usure SSD est ambiguë selon le firmware : réglez wearout_mode par disque (used = usure, remaining = vie restante). |
+| `custom:proxmox-node-card` | [Proxmox VE Custom](https://github.com/dougiteixeira/proxmoxve) | Nœud PVE : CPU, mémoire, disque, swap et actions (tout démarrer/arrêter, redémarrer, éteindre). |
+| `custom:proxmox-guests-card` | [Proxmox VE Custom](https://github.com/dougiteixeira/proxmoxve) | VM (QEMU) et conteneurs (LXC) avec boutons contextuels démarrer / éteindre / forcer / redémarrer. |
+| `custom:proxmox-storage-card` | [Proxmox VE Custom](https://github.com/dougiteixeira/proxmoxve) | Volumes de stockage Proxmox : occupation et état. |
+| `custom:proxmox-disks-card` | [Proxmox VE Custom](https://github.com/dougiteixeira/proxmoxve) | Disques physiques : santé S.M.A.R.T., température et usure SSD. ⚠️ L'usure SSD est ambiguë selon le firmware : réglez wearout_mode par disque (used = usure, remaining = vie restante). |
 
 ### Stockage
 

@@ -10,7 +10,7 @@
  *
  * Loaded automatically by the Homelab Cards integration.
  * With an empty `guests` list, guests are detected from the Proxmox VE (HACS
- * "proxmoxve") integration through the entity/device registries
+ * "proxmoxve_custom") integration through the entity/device registries
  * (platform + translation_key + device model), never from names or UI language.
  */
 
@@ -139,7 +139,7 @@ const G_ORDER = ["start", "resume", "shutdown", "stop", "reboot", "reset", "susp
 function pgByDevice(hass) {
   const out = {};
   Object.values((hass && hass.entities) || {}).forEach((e) => {
-    if (!e || e.platform !== "proxmoxve" || !e.device_id || !e.translation_key) return;
+    if (!e || !/^proxmoxve(_custom)?$/.test(e.platform) || !e.device_id || !e.translation_key) return;
     if (!hass.states[e.entity_id]) return;
     const m = out[e.device_id] || (out[e.device_id] = {});
     m[e.entity_id.split(".")[0] + "." + e.translation_key] = e.entity_id;

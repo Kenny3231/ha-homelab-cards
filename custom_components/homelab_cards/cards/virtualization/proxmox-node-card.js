@@ -3,7 +3,7 @@
  * Version 1.0.0
  *
  * Loaded automatically by the Homelab Cards integration.
- * Works with the Proxmox VE (HACS "proxmoxve") integration: when no entity is
+ * Works with the Proxmox VE (HACS "proxmoxve_custom") integration: when no entity is
  * configured, the node is detected from the entity/device registries
  * (platform + translation_key), never from entity names or UI language.
  */
@@ -32,7 +32,7 @@ const PN_I18N = {
     c_on: "Online", c_off: "Offline", color: "Color", empty: "No item.",
     add_gauge: "Add a gauge", add_action: "Add an action",
     expand_all: "Expand all", collapse_all: "Collapse all",
-    hint_auto: "With no entity configured, the card detects the node from the Proxmox VE (proxmoxve) integration.",
+    hint_auto: "With no entity configured, the card detects the node from the Proxmox VE Custom integration.",
     hint_colors: "Gauges turn amber then red above the thresholds.",
     hint_gauges: "If you set “Used” and “Total”, the value shows as “20.5/32 GB” instead of the percentage.",
     hint_actions: "Tick “Ask for confirmation” for risky actions (stop, reboot).",
@@ -57,7 +57,7 @@ const PN_I18N = {
     c_on: "En ligne", c_off: "Hors ligne", color: "Couleur", empty: "Aucun élément.",
     add_gauge: "Ajouter une jauge", add_action: "Ajouter une action",
     expand_all: "Tout déplier", collapse_all: "Tout replier",
-    hint_auto: "Sans aucune entité renseignée, la carte détecte le nœud via l'intégration Proxmox VE (proxmoxve).",
+    hint_auto: "Sans aucune entité renseignée, la carte détecte le nœud via l'intégration Proxmox VE Custom.",
     hint_colors: "Les jauges passent en ambre puis en rouge au-delà des seuils.",
     hint_gauges: "Si tu renseignes « Utilisé » et « Total », la valeur affichée devient « 20,5/32 Go » au lieu du pourcentage.",
     hint_actions: "Coche « Demander confirmation » pour les actions à risque (arrêt, redémarrage).",
@@ -127,7 +127,7 @@ const pOn = (st) => {
 function pnByDevice(hass) {
   const out = {};
   Object.values((hass && hass.entities) || {}).forEach((e) => {
-    if (!e || e.platform !== "proxmoxve" || !e.device_id || !e.translation_key) return;
+    if (!e || !/^proxmoxve(_custom)?$/.test(e.platform) || !e.device_id || !e.translation_key) return;
     if (!hass.states[e.entity_id]) return;
     const m = out[e.device_id] || (out[e.device_id] = {});
     m[e.entity_id.split(".")[0] + "." + e.translation_key] = e.entity_id;

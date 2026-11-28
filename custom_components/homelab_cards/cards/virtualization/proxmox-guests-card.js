@@ -368,7 +368,9 @@ class ProxmoxGuestsCard extends HTMLElement {
 
       let healthHtml = "";
       if (g.health && hass.states[g.health]) {
-        const ok = gOn(hass.states[g.health]);
+        const st = hass.states[g.health];
+        /* device_class "problem": "off" is the healthy state */
+        const ok = st.attributes.device_class === "problem" ? st.state === "off" : gOn(st);
         healthHtml = '<ha-icon class="gu-health" icon="' +
           (ok ? "mdi:heart-pulse" : "mdi:heart-broken") +
           '" style="color:' + (ok ? c.color_on : "#E24B4A") + '"></ha-icon>';
